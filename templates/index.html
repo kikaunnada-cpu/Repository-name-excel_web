@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ค้นหาข้อมูล</title>
+</head>
+
+<body>
+
+<h2>ค้นหาข้อมูลด้วยเลขบัตรประชาชน</h2>
+
+<form method="post">
+<input type="text" name="citizen_id" placeholder="กรอกเลขบัตรประชาชน" required>
+<button type="submit">ค้นหา</button>
+</form>
+
+{% if result is not none %}
+  {% if result.empty %}
+    <p>ไม่พบข้อมูล</p>
+  {% else %}
+    {{ result.to_html(index=False) | safe }}
+  {% endif %}
+{% endif %}
+
+</body>
+</html>
